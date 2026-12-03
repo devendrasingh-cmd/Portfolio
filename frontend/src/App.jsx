@@ -1,4 +1,15 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUp,
+  Cloud,
+  Container,
+  Mail,
+  Menu,
+  Network,
+  Settings2,
+  X,
+} from "lucide-react";
 
 const skills = [
   ["Microsoft Azure", "Cloud"],
@@ -7,71 +18,55 @@ const skills = [
   ["Linux", "Operating System"],
   ["GitHub Actions", "CI/CD"],
   ["Jenkins", "Automation"],
-  ["Terraform", "Infrastructure as Code"],
+  ["Terraform", "Infrastructure"],
   ["Nginx", "Web Server"],
-  ["Git & GitHub", "Version Control"],
+  ["Git & GitHub", "Version control"],
   ["PowerShell", "Scripting"],
   ["MongoDB", "Database"],
-  ["Networking", "Infrastructure"]
+  ["Networking", "Infrastructure"],
 ];
 
 const projects = [
   {
-    name: "Azure VM Deployment",
+    title: "Azure VM Deployment",
     category: "Cloud",
-    description: "Deployed and configured a Linux virtual machine on Microsoft Azure with networking and remote SSH access.",
-    stack: "Azure · Ubuntu · SSH"
+    description: "Provisioned and secured a Linux virtual machine on Azure, with networking, SSH access and remote administration.",
+    stack: ["Azure", "Linux", "SSH"],
   },
   {
-    name: "Kubernetes Deployment",
+    title: "Kubernetes Deployment",
     category: "DevOps",
-    description: "Containerized application deployment and service management using Kubernetes resources.",
-    stack: "Docker · Kubernetes · YAML"
+    description: "Containerized an application and managed deployments, services and scaling using Kubernetes resources.",
+    stack: ["Docker", "Kubernetes", "YAML"],
   },
   {
-    name: "LeadFlow AI CI/CD",
+    title: "LeadFlow AI CI/CD",
     category: "DevOps",
-    description: "Working on an automated application delivery workflow with build, deployment and environment configuration.",
-    stack: "GitHub Actions · Docker · Node.js"
+    description: "Built an automated application delivery workflow covering build, test, environment setup and deployment.",
+    stack: ["GitHub Actions", "Docker", "Node.js"],
   },
   {
-    name: "Nginx Reverse Proxy",
+    title: "Nginx Reverse Proxy",
     category: "Cloud",
-    description: "Configured Nginx as a reverse proxy for a web application hosted on a Linux Azure VM.",
-    stack: "Linux · Nginx · Azure"
-  }
+    description: "Configured Nginx as a secure reverse proxy for a web application hosted on a Linux Azure virtual machine.",
+    stack: ["Linux", "Nginx", "Azure"],
+  },
 ];
-
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: "easeOut" }
-  }
-};
 
 function App() {
   const [filter, setFilter] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   useEffect(() => {
-    const handleScroll = () => setShowTop(window.scrollY > 350);
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    const handleScroll = () => setShowTop(window.scrollY > 420);
     handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-useEffect(() => {
-    const handleScroll = () => setShowTop(window.scrollY > 350);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-const visibleProjects = filter === "All"
-    ? projects
-    : projects.filter((project) => project.category === filter);
+
+  const visibleProjects =
+    filter === "All" ? projects : projects.filter((project) => project.category === filter);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -79,122 +74,98 @@ const visibleProjects = filter === "All"
     <div className="site">
       <header className="navbar">
         <div className="container nav-inner">
-          <a className="brand" href="#home" onClick={closeMenu}>
-            DK<span>.</span>
+          <a className="brand" href="#home" onClick={closeMenu} aria-label="Go to home">
+            <span className="brand-mark">D</span>
+            <span>Devendra</span>
           </a>
-          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
-            {menuOpen ? "✕" : "☰"}
+          <button
+            className="menu-toggle"
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-label="Toggle navigation"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-            {["Home", "About", "Skills", "Projects", "Contact"].map((item) => (
+          <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Primary navigation">
+            {["About", "Skills", "Projects", "Contact"].map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>
             ))}
-            <a className="nav-cta" href="#contact" onClick={closeMenu}>Let's Talk ↗</a>
-            <a className="nav-cta" href="/admin" onClick={closeMenu}>Admin Login ↗</a>
+            <a className="nav-cta" href="#contact" onClick={closeMenu}>
+              Let's talk <ArrowRight size={15} />
+            </a>
           </nav>
         </div>
       </header>
 
       <main>
-        <section className="hero section" id="home">
+        <section className="hero" id="home">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="availability"><span></span> OPEN TO OPPORTUNITIES</div>
-              <p className="eyebrow">HELLO, I'M</p>
-              <h1>Devendra Kumar <span>Singh.</span></h1>
-              <h2>DevOps Engineer</h2>
+              <div className="availability"><span /> Available for opportunities</div>
+              <p className="eyebrow">DevOps Engineer</p>
+              <h1>Devendra <span>Kumar Singh.</span></h1>
               <p className="hero-description">
-                I work with cloud infrastructure, automation and modern deployment
-                technologies to build reliable and scalable applications.
+                I build reliable cloud infrastructure and automate the path from code to production.
               </p>
               <div className="hero-actions">
-                <a className="button primary" href="#projects">Explore My Work ↗</a>
-                <a className="button secondary" href="#contact">Contact Me</a>
+                <a className="button primary" href="#projects">View selected work <ArrowRight size={16} /></a>
+                <a className="button secondary" href="mailto:ajjuxpro@gmail.com">Get in touch</a>
               </div>
               <div className="hero-meta">
-                <span>☁ Cloud & Infrastructure</span>
-                <span>⚙ Automation & CI/CD</span>
+                <span><Cloud size={15} /> Cloud & Infrastructure</span>
+                <span><Settings2 size={15} /> Automation & CI/CD</span>
               </div>
             </div>
 
             <div className="hero-visual">
-  <div className="profile-glow"></div>
-  <div className="profile-frame">
-    <img
-      src="/profile.jpg"
-      alt="Devendra Kumar Singh - DevOps Engineer"
-      className="profile-photo"
-      onError={(e) => { e.currentTarget.style.display = "none"; }}
-    />
-    <div className="profile-placeholder">DK</div>
-    <div className="photo-overlay">
-      <span>DEVOPS ENGINEER</span>
-      <h3>Devendra Kumar Singh</h3>
-      <p>Cloud · Automation · Infrastructure</p>
-    </div>
-  </div>
-  <div className="floating-chip chip-one">☁ Microsoft Azure</div>
-  <div className="floating-chip chip-two">♧ Kubernetes & Docker</div>
-  <div className="photo-status"><span></span> Building & Learning</div>
-</div>
-</div>
-</section>
-
-        <section className="section whatido">
-  <div className="container">
-    <p className="eyebrow">WHAT I DO</p>
-    <h2 className="section-title">Turning infrastructure into <span>solutions.</span></h2>
-    <div className="whatido-grid">
-      <article className="whatido-card">
-        <div className="whatido-icon">☁</div>
-        <h3>Cloud Infrastructure</h3>
-        <p>Cloud environments, virtual machines, networking and infrastructure management with Microsoft Azure.</p>
-        <span>01 / CLOUD</span>
-      </article>
-      <article className="whatido-card">
-        <div className="whatido-icon">⚙</div>
-        <h3>CI/CD Automation</h3>
-        <p>Automating build and deployment workflows using GitHub Actions, Jenkins and modern DevOps practices.</p>
-        <span>02 / AUTOMATION</span>
-      </article>
-      <article className="whatido-card">
-        <div className="whatido-icon">⌘</div>
-        <h3>Containers & Deployment</h3>
-        <p>Working with Docker, Kubernetes, Linux and Nginx to deploy and manage applications.</p>
-        <span>03 / DEPLOYMENT</span>
-      </article>
-    </div>
-  </div>
-</section>
-<section className="stats">
-          <div className="container stats-grid">
-            <div><strong>12+</strong><span>Technologies</span></div>
-            <div><strong>04</strong><span>Projects Showcased</span></div>
-            <div><strong>2026</strong><span>Graduation Year</span></div>
-            <div><strong>∞</strong><span>Learning Mindset</span></div>
+              <div className="profile-glow" />
+              <div className="profile-frame">
+                <img
+                  src="/profile.jpg"
+                  alt="Devendra Kumar Singh"
+                  className="profile-photo"
+                  onError={(event) => { event.currentTarget.style.display = "none"; }}
+                />
+                <div className="profile-placeholder">DS</div>
+                <div className="photo-overlay">
+                  <span>BASED IN INDIA</span>
+                  <h3>Devendra Kumar Singh</h3>
+                  <p>Cloud · DevOps · Infrastructure</p>
+                </div>
+              </div>
+              <div className="floating-chip chip-one"><Cloud size={14} /> Microsoft Azure</div>
+              <div className="floating-chip chip-two"><Container size={14} /> Docker & Kubernetes</div>
+            </div>
           </div>
         </section>
 
-        <section variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} className="section" id="about">
+        <section className="stats" aria-label="Profile highlights">
+          <div className="container stats-grid">
+            <div><strong>12+</strong><span>Technologies</span></div>
+            <div><strong>04</strong><span>Featured projects</span></div>
+            <div><strong>2026</strong><span>Graduation year</span></div>
+            <div><strong>Always</strong><span>Learning mindset</span></div>
+          </div>
+        </section>
+
+        <section className="section about-section" id="about">
           <div className="container about-grid">
             <div>
-              <p className="eyebrow">01 / ABOUT ME</p>
-              <h2 className="section-title">Building better systems,<br /><span>one deployment at a time.</span></h2>
+              <p className="eyebrow">01 / About</p>
+              <h2 className="section-title">Building systems that are ready for <span>what comes next.</span></h2>
             </div>
             <div className="about-copy">
               <p>
-                I am a Computer Science graduate interested in DevOps engineering,
-                cloud computing and infrastructure automation. I enjoy learning
-                practical tools and applying them to real-world projects.
+                I am a Computer Science graduate focused on DevOps engineering, cloud computing and infrastructure automation.
               </p>
               <p>
-                My hands-on experience includes Azure virtual machines, Linux,
-                Docker, Kubernetes, Nginx and CI/CD workflows.
+                My practical experience includes Azure virtual machines, Linux administration, Docker, Kubernetes, Nginx and CI/CD workflows.
               </p>
               <div className="education">
-                <span>EDUCATION</span>
-                <strong>B.Tech – Computer Science & Engineering</strong>
-                <small>Institute of Technology and Management, Gida, Gorakhpur · 2022–2026</small>
+                <span>Education</span>
+                <strong>B.Tech — Computer Science & Engineering</strong>
+                <small>Institute of Technology and Management, Gida · 2022–2026</small>
               </div>
             </div>
           </div>
@@ -202,15 +173,19 @@ const visibleProjects = filter === "All"
 
         <section className="section section-alt" id="skills">
           <div className="container">
-            <p className="eyebrow">02 / TECH STACK</p>
-            <h2 className="section-title">Tools I work <span>with.</span></h2>
-            <p className="section-subtitle">Technologies and tools I use while learning and building projects.</p>
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">02 / Technical skills</p>
+                <h2 className="section-title">Tools for modern <span>delivery.</span></h2>
+              </div>
+              <p className="section-subtitle">A focused toolkit for cloud infrastructure, containers and automation.</p>
+            </div>
             <div className="skills-grid">
               {skills.map(([name, type], index) => (
                 <div className="skill-card" key={name}>
                   <div className="skill-number">{String(index + 1).padStart(2, "0")}</div>
                   <div><h3>{name}</h3><p>{type}</p></div>
-                  <span className="skill-arrow">↗</span>
+                  <ArrowUp className="skill-arrow" size={15} />
                 </div>
               ))}
             </div>
@@ -219,28 +194,39 @@ const visibleProjects = filter === "All"
 
         <section className="section" id="projects">
           <div className="container">
-            <p className="eyebrow">03 / SELECTED WORK</p>
-            <h2 className="section-title">Projects & <span>experience.</span></h2>
-            <p className="section-subtitle">A selection of practical projects and technical work.</p>
-            <div className="filters">
-              {["All", "Cloud", "DevOps"].map((item) => (
-                <button key={item} className={filter === item ? "filter active" : "filter"} onClick={() => setFilter(item)}>
-                  {item}
-                </button>
-              ))}
+            <div className="section-heading projects-heading">
+              <div>
+                <p className="eyebrow">03 / Selected work</p>
+                <h2 className="section-title">Projects with <span>purpose.</span></h2>
+              </div>
+              <div className="filters" aria-label="Filter projects">
+                {["All", "Cloud", "DevOps"].map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={filter === item ? "filter active" : "filter"}
+                    onClick={() => setFilter(item)}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="projects-grid">
               {visibleProjects.map((project, index) => (
-                <article className="project-card" key={project.name}>
+                <article className="project-card" key={project.title}>
                   <div className="project-top">
-                    <span>PROJECT / 0{index + 1}</span>
-                    <span className="project-icon">↗</span>
+                    <span>{project.category} / 0{index + 1}</span>
+                    <ArrowUp size={18} />
                   </div>
-                  <div className="project-art"><span>{project.category === "Cloud" ? "☁" : "⌘"}</span></div>
-                  <p className="project-category">{project.category}</p>
-                  <h3>{project.name}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <div className="project-stack">{project.stack}</div>
+                  <div className="project-art" aria-hidden="true">
+                    {project.category === "Cloud" ? <Cloud /> : <Network />}
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="project-stack">
+                    {project.stack.map((item) => <span key={item}>{item}</span>)}
+                  </div>
                 </article>
               ))}
             </div>
@@ -250,19 +236,20 @@ const visibleProjects = filter === "All"
         <section className="section section-alt">
           <div className="container workflow-grid">
             <div>
-              <p className="eyebrow">04 / MY APPROACH</p>
-              <h2 className="section-title">From code to <span>cloud.</span></h2>
-              <p className="section-subtitle">A practical approach to delivering and maintaining applications.</p>
+              <p className="eyebrow">04 / Approach</p>
+              <h2 className="section-title">From source code to <span>stable systems.</span></h2>
+              <p className="section-subtitle">A straightforward approach built around repeatability and visibility.</p>
             </div>
             <div className="workflow-list">
               {[
-                ["01", "Plan", "Understand requirements and infrastructure."],
-                ["02", "Build", "Develop and containerize applications."],
+                ["01", "Plan", "Clarify requirements and infrastructure needs."],
+                ["02", "Build", "Develop and containerize application components."],
                 ["03", "Automate", "Create repeatable CI/CD workflows."],
-                ["04", "Deploy", "Release and monitor applications."]
+                ["04", "Operate", "Deploy, monitor and improve the system."],
               ].map(([number, title, description]) => (
                 <div className="workflow-item" key={number}>
-                  <span>{number}</span><div><h3>{title}</h3><p>{description}</p></div>
+                  <span>{number}</span>
+                  <div><h3>{title}</h3><p>{description}</p></div>
                 </div>
               ))}
             </div>
@@ -271,25 +258,40 @@ const visibleProjects = filter === "All"
 
         <section className="section contact-section" id="contact">
           <div className="container contact-card">
-            <p className="eyebrow">05 / GET IN TOUCH</p>
-            <h2>Have a project in mind?<br /><span>Let's connect.</span></h2>
-            <p>I'm open to DevOps, cloud and infrastructure opportunities.</p>
-            <a className="button primary" href="mailto:ajjuxpro@gmail.com">Send Me an Email ↗</a>
-            <small>Usually available for professional opportunities and collaborations.</small>
+            <div>
+              <p className="eyebrow">05 / Get in touch</p>
+              <h2>Let's build something <span>reliable.</span></h2>
+            </div>
+            <div className="contact-actions">
+              <p>Open to DevOps, cloud and infrastructure opportunities.</p>
+              <a className="button primary" href="mailto:ajjuxpro@gmail.com">
+                <Mail size={16} /> Send an email
+              </a>
+            </div>
           </div>
         </section>
       </main>
 
       {showTop && (
-        <button className="back-to-top" onClick={scrollToTop} aria-label="Back to top">
-          ↑
+        <button
+          className="back-to-top"
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+        >
+          <ArrowUp size={20} />
         </button>
       )}
+
       <footer className="footer">
         <div className="container footer-inner">
-          <a className="brand" href="#home">DK<span>.</span></a>
-          <p>Designed & built by Devendra Kumar Singh</p>
-          <a href="#home">Back to top ↑</a>
+          <a className="brand" href="#home"><span className="brand-mark">D</span><span>Devendra</span></a>
+          <p>DevOps Engineer · Cloud & Infrastructure</p>
+          <div className="social-links" aria-label="Social links">
+            <a href="mailto:ajjuxpro@gmail.com" aria-label="Email"><Mail size={17} /></a>
+            <a href="https://github.com/devendrasingh-cmd" aria-label="GitHub">GH</a>
+            <a href="https://linkedin.com" aria-label="LinkedIn">IN</a>
+          </div>
         </div>
       </footer>
     </div>
@@ -297,13 +299,3 @@ const visibleProjects = filter === "All"
 }
 
 export default App;
-
-
-
-
-
-
-
-
-
-
