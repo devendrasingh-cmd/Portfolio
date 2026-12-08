@@ -1,3 +1,4 @@
+﻿import FAQChatbot from "./components/FAQChatbot";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -131,7 +132,7 @@ function App() {
                 <div className="photo-overlay">
                   <span>BASED IN INDIA</span>
                   <h3>Devendra Kumar Singh</h3>
-                  <p>Cloud · DevOps · Infrastructure</p>
+                  <p>Cloud Â· DevOps Â· Infrastructure</p>
                 </div>
               </div>
               <div className="floating-chip chip-one"><Cloud size={14} /> Microsoft Azure</div>
@@ -164,8 +165,8 @@ function App() {
               </p>
               <div className="education">
                 <span>Education</span>
-                <strong>B.Tech — Computer Science & Engineering</strong>
-                <small>Institute of Technology and Management, Gida · 2022–2026</small>
+                <strong>B.Tech â€” Computer Science & Engineering</strong>
+                <small>Institute of Technology and Management, Gida Â· 2022â€“2026</small>
               </div>
             </div>
           </div>
@@ -286,7 +287,7 @@ function App() {
       <footer className="footer">
         <div className="container footer-inner">
           <a className="brand" href="#home"><span className="brand-mark">D</span><span>Devendra</span></a>
-          <p>DevOps Engineer · Cloud & Infrastructure</p>
+          <p>DevOps Engineer Â· Cloud & Infrastructure</p>
           <div className="social-links" aria-label="Social links">
             <a href="mailto:ajjuxpro@gmail.com" aria-label="Email"><Mail size={17} /></a>
             <a href="https://github.com/devendrasingh-cmd" aria-label="GitHub">GH</a>
@@ -294,8 +295,10 @@ function App() {
           </div>
         </div>
       </footer>
+          <FAQChatbot />
     </div>
   );
 }
 
 export default App;
+
